@@ -3,6 +3,11 @@ import { Briefcase, GraduationCap, Award } from 'lucide-react'
 const About = () => {
   const roles = [
     {
+      title: 'PROJECT TECHNICAL SPECIALIST II @ DOST-PHIVOLCS',
+      description: 'Provide 24/7 technical support ensuring continuous system uptime. Monitor, maintain, and update web applications, frontend/backend scripts, and cloud services. Manage databases and servers, develop new features, and support early warning system protocols.',
+      image: '/dynaslope.png'
+    },
+    {
       title: 'INTERN @ DEPARTMENT OF EDUCATION SDO SAN JOSE CITY',
       description: 'Assisted in developing and maintaining official websites for the SDO. Worked with a team to troubleshoot and improve site functionality. Gained practical experience in HTML, CSS, JavaScript, and PHP.',
       image: '/role1.png'
@@ -70,6 +75,20 @@ const About = () => {
                   EXPERIENCE
                 </h4>
                 
+                <div className="mb-6">
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-3">
+                    <strong>Project Technical Specialist II - Department of Science and Technology, Philippine Institute of Volcanology and Seismology (DOST-PHIVOLCS)</strong>
+                  </p>
+                  <ul className="text-sm sm:text-base text-gray-600 leading-relaxed space-y-2 list-disc list-inside">
+                    <li>Provide 24/7 technical support to ensure continuous system uptime</li>
+                    <li>Monitor, maintain, and update web applications, frontend/backend scripts, and cloud services</li>
+                    <li>Manage databases and servers (local, web, and virtual machines), including backups and maintenance</li>
+                    <li>Develop new features and maintain existing modules for applications</li>
+                    <li>Perform regular software updates, dependency management, and system upgrades</li>
+                    <li>Conduct user trainings and support implementation of early warning system protocols</li>
+                  </ul>
+                </div>
+
                 <div className="mb-6">
                   <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-3">
                     <strong>Freelancer - Programmer</strong><br />
