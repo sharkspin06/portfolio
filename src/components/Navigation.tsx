@@ -27,14 +27,6 @@ const Navigation = ({ activeSection, setActiveSection }: NavigationProps) => {
     <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24">
         <div className="flex justify-between items-center h-16 sm:h-20">
-          {/* Logo/Name */}
-          <button 
-            onClick={() => scrollToSection('home')}
-            className="text-sm sm:text-base font-medium text-navy-900 hover:text-navy-700 transition-colors"
-          >
-            PRINCESS JULLIE VALENCIA
-          </button>
-          
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
