@@ -27,6 +27,11 @@ const Navigation = ({ activeSection, setActiveSection }: NavigationProps) => {
     <nav className="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-24">
         <div className="flex justify-between items-center h-16 sm:h-20">
+          {/* Get in touch */}
+          <p className="text-xs sm:text-sm text-gray-500">
+            Get in touch: <a href="mailto:pjv0607@gmail.com" className="text-navy-900 hover:text-blue-600 hover:underline transition-all duration-300 font-medium">pjv0607@gmail.com</a>
+          </p>
+
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
