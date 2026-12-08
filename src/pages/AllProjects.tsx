@@ -3,6 +3,13 @@ import { Link } from 'react-router-dom'
 const AllProjects = () => {
   const projects = [
     {
+      title: 'Cinephile',
+      subtitle: 'Film-Lover Dating & Community Platform',
+      description: 'Cinephile ka ba? is a platform for film lovers in the Philippines to connect through their favorite movies. Users build profiles around the films they love and discover nearby cinephiles who share their taste. Currently open for early access through its beta program.',
+      image: '/cinephile.png',
+      link: 'https://cinephileph.website'
+    },
+    {
       title: 'Books2Go',
       subtitle: 'Book Checkout System',
       description: 'Books2Go is a user-friendly system designed to streamline the process of borrowing and returning books. It allows users to search for available books, check them out, and manage their borrowing history, while administrators can easily track inventory and oversee user activity.',
