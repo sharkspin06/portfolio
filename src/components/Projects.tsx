@@ -31,13 +31,6 @@ const Projects = () => {
       link: 'https://snakegame-ni-pj.vercel.app/'
     },
     {
-      title: 'Matchflix',
-      subtitle: 'Dating App Based on Film Preferences',
-      description: 'Matchflix is a unique dating application built with TypeScript that connects people through their shared love of films. Users can match with others based on their movie preferences, creating meaningful connections through cinematic tastes.',
-      image: '/matchflix.png',
-      link: 'https://matchflix-frontend.vercel.app/'
-    },
-    {
       title: 'Weather Monitoring System',
       subtitle: 'IoT Project with Python & Raspberry Pi',
       description: 'A commissioned weather monitoring and sensor system built using Python and Raspberry Pi. The system collects real-time environmental data including temperature, humidity, and atmospheric pressure, providing accurate weather monitoring capabilities.',
@@ -66,7 +59,7 @@ const Projects = () => {
         </h2>
 
         <div className="space-y-16">
-          {projects.slice(0, 3).map((project, index) => (
+          {projects.slice(0, 4).map((project, index) => (
             <div key={index} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
               {/* Project image */}
               {project.image.startsWith('/') ? (
