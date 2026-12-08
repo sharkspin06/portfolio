@@ -31,13 +31,6 @@ const AllProjects = () => {
       link: 'https://snakegame-ni-pj.vercel.app/'
     },
     {
-      title: 'Matchflix',
-      subtitle: 'Dating App Based on Film Preferences',
-      description: 'Matchflix is a unique dating application built with TypeScript that connects people through their shared love of films. Users can match with others based on their movie preferences, creating meaningful connections through cinematic tastes.',
-      image: '/matchflix.png',
-      link: 'https://matchflix-frontend.vercel.app/'
-    },
-    {
       title: 'Weather Monitoring System',
       subtitle: 'IoT Project with Python & Raspberry Pi',
       description: 'A commissioned weather monitoring and sensor system built using Python and Raspberry Pi. The system collects real-time environmental data including temperature, humidity, and atmospheric pressure, providing accurate weather monitoring capabilities.',
