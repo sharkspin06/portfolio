@@ -1,26 +1,23 @@
-import { useState } from 'react'
+import Header from '../components/Header'
 import Hero from '../components/Hero'
-import About from '../components/About'
 import Projects from '../components/Projects'
+import About from '../components/About'
 import OutsideWork from '../components/OutsideWork'
-import Skills from '../components/Skills'
 import Contact from '../components/Contact'
-import Navigation from '../components/Navigation'
+import { GuideLines } from '../components/ui'
 
 function HomePage() {
-  const [activeSection, setActiveSection] = useState('home')
-
   return (
-    <div className="min-h-screen bg-white text-navy-900">
-      <Navigation activeSection={activeSection} setActiveSection={setActiveSection} />
-      <main>
+    <div className="relative min-h-screen">
+      <GuideLines />
+      <Header />
+      <main className="relative z-[1]">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <OutsideWork />
-        <Skills />
-        <Contact />
       </main>
+      <Contact />
     </div>
   )
 }

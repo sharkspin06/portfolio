@@ -1,130 +1,37 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import Header from '../components/Header'
+import Contact from '../components/Contact'
+import { ProjectCard, ProjectModal } from '../components/Projects'
+import { GuideLines, Reveal } from '../components/ui'
+import { projects, type Project } from '../data/content'
 
 const AllProjects = () => {
-  const projects = [
-    {
-      title: 'Cinephile',
-      subtitle: 'Film-Lover Dating & Community Platform',
-      description: 'Cinephile ka ba? is a platform for film lovers in the Philippines to connect through their favorite movies. Users build profiles around the films they love and discover nearby cinephiles who share their taste. Currently open for early access through its beta program.',
-      image: '/cinephile.png',
-      link: 'https://cinephileph.website'
-    },
-    {
-      title: 'Books2Go',
-      subtitle: 'Book Checkout System',
-      description: 'Books2Go is a user-friendly system designed to streamline the process of borrowing and returning books. It allows users to search for available books, check them out, and manage their borrowing history, while administrators can easily track inventory and oversee user activity.',
-      image: '/books2go.png',
-      link: 'https://lightgoldenrodyellow-ram-782285.hostingersite.com/'
-    },
-    {
-      title: 'Citizens Charter',
-      subtitle: 'Service Management System',
-      description: 'Citizens Charter is a digital service management system that helps streamline government or public service operations. It allows citizens to view available services, submit requests, and track their status. Administrators can manage service listings, handle incoming requests, and improve service delivery transparency and efficiency.',
-      image: '/citizenscharter.png',
-      link: 'https://white-gazelle-641091.hostingersite.com/'
-    },
-    {
-      title: 'Snake Game',
-      subtitle: 'Interactive Game Built with React & Firebase',
-      description: 'A classic Snake Game created using React and Firebase. Features smooth gameplay mechanics, score tracking, and real-time leaderboard functionality. Built to demonstrate proficiency in React state management and Firebase integration.',
-      image: '/snake.png',
-      link: 'https://snakegame-ni-pj.vercel.app/'
-    },
-    {
-      title: 'Weather Monitoring System',
-      subtitle: 'IoT Project with Python & Raspberry Pi',
-      description: 'A commissioned weather monitoring and sensor system built using Python and Raspberry Pi. The system collects real-time environmental data including temperature, humidity, and atmospheric pressure, providing accurate weather monitoring capabilities.',
-      image: '/weathering.png',
-      link: ''
-    },
-    {
-      title: 'Pet Care Tracker',
-      subtitle: 'Pet Management Application',
-      description: 'Pet Care Tracker is a comprehensive application built with React.js that helps pet owners manage their pets\' health and daily care routines. Track feeding schedules, vet appointments, medications, and important milestones all in one convenient place.',
-      image: '/petcare.png',
-      link: 'https://petcare-tracker.vercel.app/'
-    },
-    {
-      title: 'Hand Gesture Recognition',
-      subtitle: 'Fun Machine Learning Project with Python & MediaPipe',
-      description: 'A fun small project exploring machine learning using Python and MediaPipe Hands. This project demonstrates real-time hand gesture recognition capabilities. Lately, I\'ve been exploring machine learning and I\'ve been planning to expand my knowledge by adding custom gestures to make the system more versatile and interactive.',
-      image: '/hand.png',
-      link: ''
-    }
-  ]
+  const [open, setOpen] = useState<Project | null>(null)
+  useEffect(() => window.scrollTo(0, 0), [])
 
   return (
-    <div className="min-h-screen bg-white">
-      {/* Header */}
-      <header className="py-8 px-6 sm:px-12 lg:px-24 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="text-2xl font-bold text-navy-900 hover:text-blue-600 transition-colors">
-            ← Back to Home
-          </Link>
-        </div>
-      </header>
-
-      {/* Projects Section */}
-      <section className="py-16 sm:py-20 px-6 sm:px-12 lg:px-24">
-        <div className="max-w-7xl mx-auto">
-          {/* Section label */}
-          <p className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest mb-8 sm:mb-12 border-b border-gray-200 pb-4">
-            ALL PROJECTS
-          </p>
-
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-navy-900 mb-6">
-            My Work
+    <div className="relative min-h-screen">
+      <GuideLines />
+      <Header collapsible={false} />
+      <main className="relative z-[1] container-x pt-10 pb-24">
+        <div className="grid-12 mb-12 gap-y-6">
+          <h1 className="col-span-12 md:col-span-6 text-[clamp(2.5rem,6vw,5rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
+            All work
           </h1>
-          
-          <p className="text-lg text-gray-600 mb-16 max-w-3xl">
-            A collection of projects showcasing my skills in web development, IoT, and software engineering.
+          <p className="col-span-12 md:col-start-8 md:col-span-4 self-end text-[1.0625rem] text-[var(--ink-2)]">
+            A collection of projects across web development, IoT, games, and machine learning.
           </p>
-
-          <div className="space-y-16">
-            {projects.map((project, index) => (
-              <div key={index} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-                {/* Project image */}
-                {project.image.startsWith('/') ? (
-                  <img 
-                    src={project.image} 
-                    alt={project.title}
-                    className="w-full h-auto object-contain rounded-lg"
-                  />
-                ) : (
-                  <div className="w-full aspect-[4/3] bg-gray-200 flex items-center justify-center text-gray-500 text-sm rounded-lg">
-                    {project.image}
-                  </div>
-                )}
-
-                {/* Project details */}
-                <div className="flex flex-col justify-center space-y-4">
-                  <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy-900">
-                    {project.title}
-                  </h3>
-                  <p className="text-base sm:text-lg font-medium text-gray-600">
-                    {project.subtitle}
-                  </p>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                    {project.description}
-                  </p>
-                  {project.link && (
-                    <div className="pt-4">
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-block px-6 py-3 bg-navy-900 hover:bg-navy-800 text-white font-medium rounded-lg transition-colors duration-300"
-                      >
-                        View Project →
-                      </a>
-                    </div>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
-      </section>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[var(--gutter)] gap-y-10">
+          {projects.map((project, i) => (
+            <Reveal key={project.title} delay={(i % 2) * 90}>
+              <ProjectCard project={project} index={i} onOpen={() => setOpen(project)} />
+            </Reveal>
+          ))}
+        </div>
+      </main>
+      <Contact />
+      <ProjectModal project={open} onClose={() => setOpen(null)} />
     </div>
   )
 }

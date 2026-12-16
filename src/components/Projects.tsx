@@ -1,117 +1,124 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { createPortal } from 'react-dom'
+import { projects, type Project } from '../data/content'
+import { ArrowLink, Reveal } from './ui'
+
+export const ProjectCard = ({
+  project,
+  index,
+  onOpen,
+  tabIndex,
+}: {
+  project: Project
+  index: number
+  onOpen: () => void
+  tabIndex?: number
+}) => (
+  <button type="button" onClick={onOpen} tabIndex={tabIndex} className="group block w-full text-left">
+    <div className="relative overflow-hidden rounded-[var(--radius)] bg-[var(--card)] aspect-[4/3]">
+      <img
+        src={project.image}
+        alt={project.title}
+        loading="lazy"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
+      />
+      <span className="absolute left-3 top-3 rounded-full bg-[var(--lime)] px-3 py-1 text-[var(--on-accent)] text-[0.75rem] font-medium opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+        View project +
+      </span>
+    </div>
+    <div className="mt-2.5 grid grid-cols-[1.75rem_1fr] gap-x-1 text-[0.875rem] leading-[1.3]">
+      <span className="text-[var(--mute)] tabular-nums">{String(index + 1).padStart(2, '0')}</span>
+      <div className="flex flex-col">
+        <span className="font-medium">{project.title}</span>
+        <span className="text-[var(--mute)]">{project.subtitle}</span>
+      </div>
+    </div>
+  </button>
+)
+
+export const ProjectModal = ({ project, onClose }: { project: Project | null; onClose: () => void }) => {
+  useEffect(() => {
+    if (!project) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+  }, [project, onClose])
+
+  if (!project) return null
+  return createPortal(
+    <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={project.title}>
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-[2px] animate-fade-in" onClick={onClose} />
+      <div className="absolute inset-y-0 right-0 w-full max-w-3xl overflow-y-auto bg-[var(--paper)] p-[var(--margin)] sm:p-6 animate-slide-in-right">
+        <div className="flex items-start justify-between gap-6">
+          <div>
+            <h3 className="text-[2rem] sm:text-[2.5rem] font-semibold leading-none tracking-[-0.04em]">{project.title}</h3>
+            <p className="mt-2 text-[var(--mute)]">{project.subtitle}</p>
+          </div>
+          <button type="button" onClick={onClose} className="muted-hover shrink-0 text-[0.875rem]" autoFocus>
+            Close ✕
+          </button>
+        </div>
+        <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.45]">{project.description}</p>
+        {project.link && (
+          <p className="mt-6">
+            <ArrowLink href={project.link}>Visit site</ArrowLink>
+          </p>
+        )}
+        <div className="mt-8 overflow-hidden rounded-[var(--radius)] bg-[var(--card)]">
+          <img src={project.image} alt={project.title} className="w-full h-auto" />
+        </div>
+      </div>
+    </div>
+    ,
+    document.body,
+  )
+}
 
 const Projects = () => {
-  const projects = [
-    {
-      title: 'Cinephile',
-      subtitle: 'Film-Lover Dating & Community Platform',
-      description: 'Cinephile ka ba? is a platform for film lovers in the Philippines to connect through their favorite movies. Users build profiles around the films they love and discover nearby cinephiles who share their taste. Currently open for early access through its beta program.',
-      image: '/cinephile.png',
-      link: 'https://cinephileph.website'
-    },
-    {
-      title: 'Books2Go',
-      subtitle: 'Book Checkout System',
-      description: 'Books2Go is a user-friendly system designed to streamline the process of borrowing and returning books. It allows users to search for available books, check them out, and manage their borrowing history, while administrators can easily track inventory and oversee user activity.',
-      image: '/books2go.png',
-      link: 'https://lightgoldenrodyellow-ram-782285.hostingersite.com/'
-    },
-    {
-      title: 'Citizens Charter',
-      subtitle: 'Service Management System',
-      description: 'Citizens Charter is a digital service management system that helps streamline government or public service operations. It allows citizens to view available services, submit requests, and track their status. Administrators can manage service listings, handle incoming requests, and improve service delivery transparency and efficiency.',
-      image: '/citizenscharter.png',
-      link: 'https://white-gazelle-641091.hostingersite.com/'
-    },
-    {
-      title: 'Snake Game',
-      subtitle: 'Interactive Game Built with React & Firebase',
-      description: 'A classic Snake Game created using React and Firebase. Features smooth gameplay mechanics, score tracking, and real-time leaderboard functionality. Built to demonstrate proficiency in React state management and Firebase integration.',
-      image: '/snake.png',
-      link: 'https://snakegame-ni-pj.vercel.app/'
-    },
-    {
-      title: 'Weather Monitoring System',
-      subtitle: 'IoT Project with Python & Raspberry Pi',
-      description: 'A commissioned weather monitoring and sensor system built using Python and Raspberry Pi. The system collects real-time environmental data including temperature, humidity, and atmospheric pressure, providing accurate weather monitoring capabilities.',
-      image: '/weathering.png',
-      link: ''
-    },
-    {
-      title: 'Pet Care Tracker',
-      subtitle: 'Pet Management Application',
-      description: 'Pet Care Tracker is a comprehensive application built with React.js that helps pet owners manage their pets\' health and daily care routines. Track feeding schedules, vet appointments, medications, and important milestones all in one convenient place.',
-      image: '/petcare.png',
-      link: 'https://petcare-tracker.vercel.app/'
-    }
-  ]
+  const [open, setOpen] = useState<Project | null>(null)
+  const shown = projects
 
   return (
-    <section id="projects" className="py-16 sm:py-20 px-6 sm:px-12 lg:px-24 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        {/* Section label */}
-        <p className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest mb-8 sm:mb-12 border-b border-gray-200 pb-4">
-          PROJECTS
-        </p>
+    <section id="work" className="relative container-x py-20 sm:py-28 border-t border-[var(--line)]">
+      <div className="grid-12 mb-10">
+        <p className="label col-span-6 md:col-span-3">Selected work</p>
+        <p className="label col-span-6 md:col-span-3">{String(shown.length).padStart(2, '0')} projects</p>
+      </div>
 
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-navy-900 mb-12">
-          Selected Work
-        </h2>
-
-        <div className="space-y-16">
-          {projects.slice(0, 4).map((project, index) => (
-            <div key={index} className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-              {/* Project image */}
-              {project.image.startsWith('/') ? (
-                <img 
-                  src={project.image} 
-                  alt={project.title}
-                  className="w-full h-auto object-contain rounded-lg"
-                />
-              ) : (
-                <div className="w-full aspect-[4/3] bg-gray-200 flex items-center justify-center text-gray-500 text-sm rounded-lg">
-                  {project.image}
+      {/* Marquee: the track holds two identical halves and slides left by one half, so it loops seamlessly.
+          Each half holds every project once, which is already wider than the screen. */}
+      <Reveal className="marquee -mx-[var(--margin)]">
+        <div className="marquee_track">
+          {[0, 1].map((half) => (
+            <div key={half} className="marquee_half" aria-hidden={half === 1 ? true : undefined}>
+              {shown.map((project, i) => (
+                <div key={`${half}-${i}`} className="marquee_item">
+                  <ProjectCard
+                    project={project}
+                    index={i}
+                    onOpen={() => setOpen(project)}
+                    tabIndex={half === 1 ? -1 : undefined}
+                  />
                 </div>
-              )}
-
-              {/* Project details */}
-              <div className="flex flex-col justify-center space-y-4">
-                <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy-900">
-                  {project.title}
-                </h3>
-                <p className="text-base sm:text-lg font-medium text-gray-600">
-                  {project.subtitle}
-                </p>
-                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                  {project.description}
-                </p>
-                {project.link && (
-                  <div className="pt-4">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-block px-6 py-3 bg-navy-900 hover:bg-navy-800 text-white font-medium rounded-lg transition-colors duration-300"
-                    >
-                      View Project →
-                    </a>
-                  </div>
-                )}
-              </div>
+              ))}
             </div>
           ))}
         </div>
+      </Reveal>
 
-        {/* View All Projects Button */}
-        <div className="mt-16 text-center">
-          <Link
-            to="/projects"
-            className="inline-block px-8 py-4 bg-navy-900 hover:bg-blue-600 text-white font-medium text-lg rounded-lg transition-colors duration-300 shadow-lg hover:shadow-xl"
-          >
-            View All Projects →
-          </Link>
-        </div>
+      <div className="mt-14">
+        <Link to="/projects" className="link-arrow text-[1.25rem] font-medium">
+          <span>All projects</span>
+          <sup aria-hidden="true">↗</sup>
+        </Link>
       </div>
+
+      <ProjectModal project={open} onClose={() => setOpen(null)} />
     </section>
   )
 }
