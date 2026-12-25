@@ -38,9 +38,9 @@ const Hero = () => {
         {/* Bio */}
         <Reveal className="col-span-12 md:col-span-7 lg:col-span-5">
           <p className="text-[1.5rem] sm:text-[1.75rem] leading-[1.15] font-medium tracking-[-0.025em]">
-            PJ Valencia is an AI &amp; junior software developer from the Philippines, building web apps,
-            systems, and the occasional game. Currently keeping early-warning systems running at
-            DOST-PHIVOLCS.
+            PJ Valencia is a Full-Stack Developer from the Philippines with four years of experience building web
+            applications, mobile apps, business systems, and AI-powered solutions. Passionate about automation,
+            emerging technologies, and solving real-world problems through software.
           </p>
         </Reveal>
 

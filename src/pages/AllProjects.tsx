@@ -7,7 +7,9 @@ import { projects, type Project } from '../data/content'
 
 const AllProjects = () => {
   const [open, setOpen] = useState<Project | null>(null)
-  useEffect(() => window.scrollTo(0, 0), [])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   return (
     <div className="relative min-h-screen">

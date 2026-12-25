@@ -3,11 +3,46 @@ export interface Project {
   subtitle: string
   description: string
   image: string
+  /** Extra screenshots shown below the main image in the project panel. */
+  gallery?: { src: string; alt: string }[]
   link: string
+  /** Shown in Selected work on the homepage; every project is listed on /projects. */
   featured?: boolean
 }
 
 export const projects: Project[] = [
+  {
+    title: 'RoadWatch',
+    subtitle: 'Live Traffic Dashboard for Perth',
+    description:
+      'RoadWatch is a live traffic dashboard for Perth and Western Australia. It brings traffic flow, road closures, incidents, and community reports together on a 3D map, with congestion history, place search, and a route planner that flags reports along the way. Built with PHP, MySQL, JavaScript, Tailwind CSS, and MapLibre GL JS, using TomTom and Main Roads WA data.',
+    image: '/RoadWatch/dashboard-dark.webp',
+    gallery: [
+      { src: '/RoadWatch/dashboard-light.webp', alt: 'RoadWatch dashboard in the light theme' },
+      { src: '/RoadWatch/satellite-3d.webp', alt: '3D buildings over satellite imagery of Perth CBD' },
+      { src: '/RoadWatch/route.webp', alt: 'Route planner comparing routes from Perth Airport to Fremantle' },
+      { src: '/RoadWatch/search.webp', alt: 'Search suggestions for places and live reports' },
+      { src: '/RoadWatch/mobile.webp', alt: 'RoadWatch on a phone' },
+    ],
+    link: 'https://github.com/sharkspin06/RoadWatch',
+    featured: true,
+  },
+  {
+    title: 'Books2Go',
+    subtitle: 'Book Checkout System',
+    description:
+      'Books2Go is a user-friendly system designed to streamline the process of borrowing and returning books. It allows users to search for available books, check them out, and manage their borrowing history, while administrators can easily track inventory and oversee user activity.',
+    image: '/books2go.png',
+    gallery: [
+      { src: '/Books2go/home.webp', alt: 'Books2Go homepage with search and the book catalog' },
+      { src: '/Books2go/category.webp', alt: 'Books2Go catalog filtered to storybooks' },
+      { src: '/Books2go/borrow.webp', alt: 'Choosing how many copies of a book to add to the cart' },
+      { src: '/Books2go/help.webp', alt: 'Books2Go user manual' },
+      { src: '/Books2go/mobile.webp', alt: 'Books2Go on a phone' },
+    ],
+    link: 'https://lightgoldenrodyellow-ram-782285.hostingersite.com/',
+    featured: true,
+  },
   {
     title: 'Cinephile',
     subtitle: 'Film-Lover Dating & Community Platform',
@@ -18,12 +53,12 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: 'Books2Go',
-    subtitle: 'Book Checkout System',
+    title: 'Pokemon Snake',
+    subtitle: 'Interactive Game Built with React & Firebase',
     description:
-      'Books2Go is a user-friendly system designed to streamline the process of borrowing and returning books. It allows users to search for available books, check them out, and manage their borrowing history, while administrators can easily track inventory and oversee user activity.',
-    image: '/books2go.png',
-    link: 'https://lightgoldenrodyellow-ram-782285.hostingersite.com/',
+      'A classic Snake Game created using React and Firebase. Features smooth gameplay mechanics, score tracking, and real-time leaderboard functionality. Built to demonstrate proficiency in React state management and Firebase integration.',
+    image: '/snake.png',
+    link: 'https://snakegame-ni-pj.vercel.app/',
     featured: true,
   },
   {
@@ -33,16 +68,6 @@ export const projects: Project[] = [
       'Citizens Charter is a digital service management system that helps streamline government or public service operations. It allows citizens to view available services, submit requests, and track their status. Administrators can manage service listings, handle incoming requests, and improve service delivery transparency and efficiency.',
     image: '/citizenscharter.png',
     link: 'https://white-gazelle-641091.hostingersite.com/',
-    featured: true,
-  },
-  {
-    title: 'Snake Game',
-    subtitle: 'Interactive Game Built with React & Firebase',
-    description:
-      'A classic Snake Game created using React and Firebase. Features smooth gameplay mechanics, score tracking, and real-time leaderboard functionality. Built to demonstrate proficiency in React state management and Firebase integration.',
-    image: '/snake.png',
-    link: 'https://snakegame-ni-pj.vercel.app/',
-    featured: true,
   },
   {
     title: 'Weather Monitoring System',

@@ -23,7 +23,7 @@ export const ProjectCard = ({
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.035]"
       />
-      <span className="absolute left-3 top-3 rounded-full bg-[var(--lime)] px-3 py-1 text-[var(--on-accent)] text-[0.75rem] font-medium opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+      <span className="absolute left-3 top-3 rounded-full bg-[#e5e5e5] px-3 py-1 text-[var(--on-accent)] text-[0.75rem] font-medium opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
         View project +
       </span>
     </div>
@@ -66,12 +66,17 @@ export const ProjectModal = ({ project, onClose }: { project: Project | null; on
         <p className="mt-8 max-w-xl text-[1.0625rem] leading-[1.45]">{project.description}</p>
         {project.link && (
           <p className="mt-6">
-            <ArrowLink href={project.link}>Visit site</ArrowLink>
+            <ArrowLink href={project.link}>{project.link.startsWith('https://github.com/') ? 'View code' : 'Visit site'}</ArrowLink>
           </p>
         )}
         <div className="mt-8 overflow-hidden rounded-[var(--radius)] bg-[var(--card)]">
           <img src={project.image} alt={project.title} className="w-full h-auto" />
         </div>
+        {project.gallery?.map((shot) => (
+          <div key={shot.src} className="mt-4 overflow-hidden rounded-[var(--radius)] bg-[var(--card)]">
+            <img src={shot.src} alt={shot.alt} loading="lazy" className="w-full h-auto" />
+          </div>
+        ))}
       </div>
     </div>
     ,
@@ -81,7 +86,7 @@ export const ProjectModal = ({ project, onClose }: { project: Project | null; on
 
 const Projects = () => {
   const [open, setOpen] = useState<Project | null>(null)
-  const shown = projects
+  const shown = projects.filter((project) => project.featured)
 
   return (
     <section id="work" className="relative container-x py-20 sm:py-28 border-t border-[var(--line)]">
@@ -90,19 +95,19 @@ const Projects = () => {
         <p className="label col-span-6 md:col-span-3">{String(shown.length).padStart(2, '0')} projects</p>
       </div>
 
-      {/* Marquee: the track holds two identical halves and slides left by one half, so it loops seamlessly.
-          Each half holds every project once, which is already wider than the screen. */}
+      {/* Marquee: the track holds four identical sets and slides left by two of them (50%), so it loops seamlessly.
+          Two sets are needed per half because one set of cards is narrower than a wide screen. */}
       <Reveal className="marquee -mx-[var(--margin)]">
         <div className="marquee_track">
-          {[0, 1].map((half) => (
-            <div key={half} className="marquee_half" aria-hidden={half === 1 ? true : undefined}>
+          {[0, 1, 2, 3].map((set) => (
+            <div key={set} className="marquee_set" aria-hidden={set > 0 ? true : undefined}>
               {shown.map((project, i) => (
-                <div key={`${half}-${i}`} className="marquee_item">
+                <div key={`${set}-${i}`} className="marquee_item">
                   <ProjectCard
                     project={project}
                     index={i}
                     onOpen={() => setOpen(project)}
-                    tabIndex={half === 1 ? -1 : undefined}
+                    tabIndex={set > 0 ? -1 : undefined}
                   />
                 </div>
               ))}

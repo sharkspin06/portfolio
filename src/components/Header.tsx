@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
-/** Light / burgundy-dark switch. The saved choice is applied before first paint by a script in index.html. */
+/** Light / black-dark switch. The saved choice is applied before first paint by a script in index.html. */
 const ThemeToggle = () => {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const toggle = () => {
@@ -99,10 +99,11 @@ const Header = ({ collapsible = true }: HeaderProps) => {
   return (
     <>
       <header ref={headerRef} className="site-header container-x">
-        <nav className="absolute right-[var(--margin)] top-[1.05rem] flex gap-5" aria-label="Primary">
+        <nav className="absolute right-[var(--margin)] top-[1.05rem] flex gap-3 sm:gap-5" aria-label="Primary">
           {collapsible ? (
             <>
               <a href="#work" className={navLink}>Work</a>
+              <Link to="/projects" className={navLink}>Projects</Link>
               <a href="#info" className={navLink}>Info</a>
             </>
           ) : (

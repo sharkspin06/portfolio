@@ -10,7 +10,7 @@ const Contact = () => {
         Let&rsquo;s work
         <br />
         together
-        <sup className="ml-1 inline-block text-[0.45em] align-top transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+        <sup className="top-[0.1em] ml-[0.12em] inline-block text-[0.45em] leading-none align-top transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
           ↗
         </sup>
       </a>

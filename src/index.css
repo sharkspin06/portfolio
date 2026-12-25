@@ -21,18 +21,16 @@
   color-scheme: light;
 }
 
-/* Burgundy dark theme */
+/* Black dark theme (accent colours are shared with the light theme) */
 :root.dark {
-  --ink: #f6e9ec;
-  --ink-2: #e2c7ce;
-  --mute: #b48a94;
-  --line: #4a1a26;
-  --paper: #2a0c14;
-  --lime: #f29bb0; /* rosé accent */
-  --on-accent: #2a0c14;
-  --card: #3a121d;
-  --guide: rgba(246, 233, 236, 0.05);
-  --ink-rgb: 246 233 236;
+  --ink: #f5f5f5;
+  --ink-2: #cfcfcf;
+  --mute: #8f8f8f;
+  --line: #262626;
+  --paper: #000000;
+  --card: #141414;
+  --guide: rgba(255, 255, 255, 0.06);
+  --ink-rgb: 245 245 245;
   color-scheme: dark;
 }
 
@@ -228,7 +226,7 @@ body {
 .marquee:focus-within .marquee_track {
   animation-play-state: paused;
 }
-.marquee_half {
+.marquee_set {
   display: flex;
   gap: var(--gutter);
   padding-right: var(--gutter);
